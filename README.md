@@ -1,20 +1,26 @@
-# Maji Ndogo Water Services — Exploratory SQL Analysis 
+# Maji Ndogo Water Services Exploratory SQL Analysis (Part 2)
 
 ## Project Overview
-An exploratory data analysis project conducted in **MySQL Workbench** on the Maji Ndogo municipal water services database (`md_water_services`). The analysis evaluates community demand per water source, regional staff coverage, seasonal water quality shifts, and peak hourly queue congestion to inform infrastructure planning.
+I wrote these queries in MySQL Workbench while working through the Maji Ndogo municipal water services database (`md_water_services`). The goal was to check community demand on water sources, look at staff counts across locations, see how clean well results shift across the year, and map out queue wait times by hour and day of the week.
 
-## Key Findings & Business Impact
-- **Community Demand per Well:** Each well serves an average of **279 residents**, providing a clear baseline for estimating population impact when prioritizing well maintenance.
-- **Infrastructure Concentration:** **Kilimani** holds the highest number of water source locations (**9,510 sources**), representing the largest regional infrastructure footprint.
-- **Regional Staffing Gaps:** Only **2 field employees** are stationed in **Harare, Kilimani**, despite Kilimani having the highest water source concentration—highlighting a potential workload imbalance alongside local staffing checks in **Dahabu**.
-- **Seasonal Water Purity Trends:** Monthly tracking of well pollution tests reveals that uncontaminated (`Clean`) water sources peak in **May** and drop to their lowest levels in **December**, pointing to seasonal contamination risks.
-- **Peak Queue Congestion:** Pivoting average wait times (`time_in_queue`) across all 7 days of the week by hour isolates peak morning and evening bottlenecks at shared water sources.
+## What I Found
+* **People per well:** On average, 279 people rely on a single well, which gives a baseline for how many residents are affected when a well needs attention.
+* **Water source counts by province:** Kilimani has the highest number of water source records at 9,510, making it a major area to watch for infrastructure demand.
+* **Staffing checks:** I checked employee counts in Dahabu and in Harare, Kilimani (where there are only 2 employees despite Kilimani having the highest water source count), which points to potential workload pressure.
+* **Clean well results by month:** Counting `Clean` results from `well_pollution` by month shows higher counts in May and lower counts in December, pointing to seasonal shifts in water quality.
+* **Wait times by hour and day:** Using `CASE WHEN` with `AVG` and `ROUND` across each day of the week breaks down average `time_in_queue` by hour (excluding `0` wait times) so peak hours stand out clearly.
 
-## SQL Techniques Demonstrated
-- **Aggregations & Rounding:** `COUNT()`, `AVG()`, `ROUND()`, `GROUP BY`, `ORDER BY`
-- **Multi-Condition Filtering:** `WHERE`, `AND`, `!=`
-- **Date & Time Extraction:** `MONTHNAME()`, `MONTH()`, `DAYNAME()`, `TIME()`, `TIME_FORMAT()`
-- **Conditional Pivoting:** `CASE WHEN` statements nested inside `AVG()` to reshape longitudinal visit logs into a 7-day hourly matrix
+## What Should Happen Next
+* Check high-demand wells and high-count areas like Kilimani first so repairs help the most people.
+* Compare staff counts against water source counts across towns and provinces to spot where field teams are stretched thin.
+* Look closer at months with lower `Clean` well counts (such as December) to see what is driving the drop before taking action.
+* Focus support or extra capacity on the days and hours with the longest queue wait times.
 
-## Repository Contents
-- `Maji Ndogo Project.sql` — Categorized, fully commented SQL queries covering Infrastructure Distribution, Workforce Coverage, and Water Quality & Queue Trends.
+## SQL Functions Used
+* Aggregations and sorting: `COUNT`, `AVG`, `ROUND`, `GROUP BY`, `ORDER BY`
+* Filtering: `WHERE`, `AND`, `!=`
+* Dates and times: `MONTHNAME`, `MONTH`, `DAYNAME`, `TIME`, `TIME_FORMAT`
+* Pivoting by day: `CASE WHEN` inside `AVG`
+
+## File in This Repo
+* `Maji Ndogo Project.sql` contains the commented SQL queries from this stage[cite: 6, 8].
