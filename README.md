@@ -23,4 +23,4 @@ I wrote these queries in MySQL Workbench while working through the Maji Ndogo mu
 * Pivoting by day: `CASE WHEN` inside `AVG`
 
 ## File in This Repo
-* `Maji Ndogo Project.sql` contains the commented SQL queries from this stage[cite: 6, 8].
+* `Maji Ndogo Project.sql` 
