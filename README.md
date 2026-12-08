@@ -11,7 +11,7 @@ I wrote these queries in MySQL Workbench while working through the Maji Ndogo mu
 * **Wait times by hour and day:** Using `CASE WHEN` with `AVG` and `ROUND` across each day of the week breaks down average `time_in_queue` by hour (excluding `0` wait times) so peak hours stand out clearly.
 
 ## What Should Happen Next
-* Check high-demand wells and high-count areas like Kilimani first so repairs help the most people.
+* Check high demand wells and high count areas like Kilimani first so repairs help the most people.
 * Compare staff counts against water source counts across towns and provinces to spot where field teams are stretched thin.
 * Look closer at months with lower `Clean` well counts (such as December) to see what is driving the drop before taking action.
 * Focus support or extra capacity on the days and hours with the longest queue wait times.
