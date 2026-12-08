@@ -1,4 +1,4 @@
-# Maji Ndogo Water Services Exploratory SQL Analysis (Part 2)
+# Maji Ndogo Water Services: Exploratory SQL Analysis
 
 ## Project Overview
 I wrote these queries in MySQL Workbench while working through the Maji Ndogo municipal water services database (`md_water_services`). The goal was to check community demand on water sources, look at staff counts across locations, see how clean well results shift across the year, and map out queue wait times by hour and day of the week.
